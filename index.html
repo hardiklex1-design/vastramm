@@ -24,6 +24,41 @@
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:800px){.site-head{height:66px;padding:0 18px;grid-template-columns:1fr auto 1fr}.nav-left{gap:12px}.nav-left .nav-link:nth-child(n+2){display:none}.nav-right{gap:12px}.nav-right .nav-link:nth-child(2){display:none}.brand{font-size:17px;letter-spacing:3px}.nav-link{font-size:8px}.hero{min-height:0;padding:60px 18px 30px;grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(65px,17vw,105px);letter-spacing:-4px;margin:18px 0}.hero-copy p{font-size:12px}.hero-visual{height:55vh;min-height:350px}.hero-product{width:80%;height:86%}.section{padding:70px 18px}.section-head{margin-bottom:22px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.product-name,.product-price{font-size:9px}.product-info{gap:5px}.product-status{font-size:7px}.manifesto{grid-template-columns:1fr;gap:25px}.manifesto h2{font-size:57px}.manifesto-copy{font-size:12px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:17px}.stat strong{font-size:31px}.footer{padding:35px 18px 24px;grid-template-columns:1fr 1fr}.footer-links{grid-column:1/-1;grid-row:2;flex-wrap:wrap}.copyright{text-align:right;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* VASTRAMM — Christmas 2026 storefront skin. Presentation only; page logic and forms remain unchanged. */
+:root{--holiday-forest:#10251d;--holiday-deep:#08140f;--holiday-gold:#c9a96e;--holiday-red:#742b32;--holiday-cream:#f2ecdf;--holiday-line:rgba(201,169,110,.28)}
+html{background:var(--holiday-deep)}
+body{background:radial-gradient(ellipse at 50% -20%,#1d3a2c 0%,#10251d 48%,#08140f 100%)!important;color:var(--holiday-cream)!important}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.16;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 80px 110px,#fff 98%,transparent),radial-gradient(2px 2px at 160px 70px,#fff 98%,transparent),radial-gradient(1px 1px at 230px 180px,#fff 98%,transparent);background-size:280px 220px;animation:vastrammSnow 18s linear infinite}
+@keyframes vastrammSnow{to{background-position:0 220px}}
+a{transition:color .2s ease,border-color .2s ease}
+.site-head,.nav{background:rgba(8,20,15,.88)!important;border-color:var(--holiday-line)!important}
+.site-head .brand,.nav a,.brand{color:var(--holiday-cream)!important}
+.nav-link,.eyebrow,.ey,.section-kicker,.section-note,.muted{color:#c3b99f!important}
+.topline{background:linear-gradient(90deg,#742b32 0%,#c9a96e 50%,#174532 100%)!important}
+.ticker{background:var(--holiday-red)!important;color:#f4e8ca!important}
+.hero-visual,.product-image,.gallery img,.placeholder{background:#193629!important}
+.hero-visual:before{border-color:rgba(201,169,110,.28)!important}
+.hero-visual:after,.product-index{color:#e0c58f!important}
+.hero-copy p,.manifesto-copy,.manifesto-copy p,.desc,.hero p,.story p,.intro{color:#c9c3b5!important}
+.outline-link,.back,.pill{border-color:var(--holiday-gold)!important;color:var(--holiday-cream)!important}
+.outline-link:hover,.btn,.track,.danger{background:var(--holiday-gold)!important;color:#102019!important;border-color:var(--holiday-gold)!important}
+.product-status{background:#742b32!important;color:#fff2dd!important}
+.product-grid .product-card:hover .product-name,.nav a:hover,.footer a:hover{color:var(--holiday-gold)!important}
+.panel,.item,.principle{background:rgba(18,43,32,.9)!important;border-color:var(--holiday-line)!important}
+input,textarea,select,.qty{background:#0a1a13!important;color:var(--holiday-cream)!important;border-color:rgba(201,169,110,.45)!important}
+.stat,.stats,.footer,.section,.hero,.story,.principles{border-color:var(--holiday-line)!important}
+.footer,.footer-brand{color:var(--holiday-cream)!important}
+
+:root{--paper:#10251d;--ink:#f2ecdf;--muted:#c3b99f;--line:rgba(201,169,110,.28);--acid:#742b32}
+.site-head{background:rgba(8,20,15,.92)!important}
+.hero-visual{background:#193629!important}
+.product-image{background:#193629!important}
+.product-placeholder,.hero-placeholder{color:#c9a96e!important}
+.product-status{background:#742b32!important;color:#fff2dd!important}
+.ticker{background:#742b32!important;color:#f4e8ca!important}
+.outline-link:hover{background:#c9a96e!important;color:#102019!important}
+
 </style>
 </head>
 <body>
