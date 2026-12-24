@@ -65,16 +65,9 @@ input,textarea,select,.qty{background:#0a1a13!important;color:var(--holiday-crea
 .featured-product-link .hero-product{mix-blend-mode:normal!important;filter:drop-shadow(0 25px 18px rgba(0,0,0,.13))}
 .featured-product-link .product-index{position:absolute;left:18px;top:18px;bottom:auto;right:auto;z-index:3}
 .featured-product-link:focus-visible{outline:2px solid var(--holiday-gold);outline-offset:-5px}
-/* Santa sleigh fly-by — prominent and visible on every screen size. */
-.vastramm-santa-flyby{position:fixed!important;top:15vh!important;left:0!important;width:260px!important;height:100px!important;z-index:99999!important;pointer-events:none!important;white-space:nowrap!important;transform:translate3d(-280px,0,0);animation:vastrammSantaFlight 13s linear infinite!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.42))}
-.vastramm-santa-flyby span{display:block!important;font-size:clamp(48px,8vw,76px)!important;line-height:1!important;letter-spacing:0!important}
-@keyframes vastrammSantaFlight{0%{transform:translate3d(-280px,0,0)}8%{transform:translate3d(-150px,-12px,0)}50%{transform:translate3d(50vw,8px,0)}92%{transform:translate3d(calc(100vw - 80px),-10px,0)}100%{transform:translate3d(calc(100vw + 280px),0,0)}}
-@media(max-width:600px){.vastramm-santa-flyby{top:12vh!important;width:220px!important;height:85px!important}.vastramm-santa-flyby span{font-size:54px!important}}
-@media(prefers-reduced-motion:reduce){.vastramm-santa-flyby{display:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="vastramm-santa-flyby" aria-hidden="true"><span>🛷🎅🦌🦌🦌</span></div>
 <div class="topline"></div>
 <header class="site-head">
  <nav class="nav-left"><a class="nav-link" href="story.html">About</a><a class="nav-link" href="#collection">Collection</a></nav>
