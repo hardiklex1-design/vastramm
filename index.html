@@ -59,6 +59,12 @@ input,textarea,select,.qty{background:#0a1a13!important;color:var(--holiday-crea
 .ticker{background:#742b32!important;color:#f4e8ca!important}
 .outline-link:hover{background:#c9a96e!important;color:#102019!important}
 
+/* Featured product: preserve source-image colours and make the whole visual open its product page. */
+.hero-visual{background-color:#e7e0d4!important;background-image:none!important}
+.featured-product-link{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;color:inherit}
+.featured-product-link .hero-product{mix-blend-mode:normal!important;filter:drop-shadow(0 25px 18px rgba(0,0,0,.13))}
+.featured-product-link .product-index{position:absolute;left:18px;top:18px;bottom:auto;right:auto;z-index:3}
+.featured-product-link:focus-visible{outline:2px solid var(--holiday-gold);outline-offset:-5px}
 </style>
 </head>
 <body>
@@ -113,7 +119,7 @@ async function loadStore(){
     return '<a class="product-card reveal" href="'+url+'"><div class="product-image">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(x.name||"VASTRAMM piece")+'">':'<span class="product-placeholder">V / '+String(i+1).padStart(2,"0")+'</span>')+'<span class="product-index">V / '+String(i+1).padStart(2,"0")+'</span><span class="product-status">'+(Number(x.stock||0)<=0?"SOLD OUT":"AVAILABLE")+'</span></div><div class="product-info"><span class="product-name">'+esc(x.name||"VASTRAMM PIECE")+'</span><span class="product-price">'+money(x.price)+'</span></div><div class="product-sub">'+esc(x.sku||"VASTRAMM / COLLECTION")+'</div></a>'
    }).join(""):'<p class="section-note">The next collection is being prepared.</p>';
    document.getElementById("productCount").textContent=String(live.length).padStart(2,"0")+" pieces";
-   if(live[0]){const firstMeta=metaById[String(live[0].id)]||{},firstImage=Array.isArray(firstMeta.images)?firstMeta.images[0]:"";if(firstImage){const visual=document.getElementById("heroVisual");visual.innerHTML='<img class="hero-product" src="'+esc(firstImage)+'" alt="'+esc(live[0].name||"VASTRAMM collection")+'"><span class="product-index">VASTRAMM / FEATURED PIECE</span>'}}
+   if(live[0]){const firstMeta=metaById[String(live[0].id)]||{},firstImage=Array.isArray(firstMeta.images)?firstMeta.images[0]:"";if(firstImage){const visual=document.getElementById("heroVisual");const featuredUrl=live[0].sku?"product.html?sku="+encodeURIComponent(live[0].sku):"product.html?id="+encodeURIComponent(live[0].id||"");visual.style.backgroundImage="none";visual.style.backgroundColor="#e7e0d4";visual.innerHTML='<a class="featured-product-link" href="'+featuredUrl+'" aria-label="View '+esc(live[0].name||"featured VASTRAMM piece")+'"><img class="hero-product" src="'+esc(firstImage)+'" alt="'+esc(live[0].name||"VASTRAMM collection")+'"><span class="product-index">VASTRAMM / FEATURED PIECE ↗</span></a>'}}
   }
   const liveNumbers=(Array.isArray(numbers)&&numbers.length)?numbers:((numbersOverride&&Array.isArray(numbersOverride.setting_value))?numbersOverride.setting_value:[]);
   if(Array.isArray(liveNumbers)&&liveNumbers.length)document.getElementById("stats").innerHTML=liveNumbers.filter(n=>n.visible!==false).sort((a,b)=>(Number(a.sort_order)||0)-(Number(b.sort_order)||0)).map(n=>'<div class="stat"><strong>'+esc(n.value)+'</strong><span>'+esc(n.label)+'</span></div>').join("");
