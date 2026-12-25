@@ -41,7 +41,8 @@ body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22
 
 
 /* A fine frost ridge follows each glyph's actual top contour. */
-.snow-letter{position:relative;display:inline-block;text-shadow:0 -0.028em 0 rgba(255,255,255,.92),0 -0.045em .018em rgba(235,245,249,.28);}
+/* Inline glyphs preserve the font's natural kerning so the frost edge stays connected across each word. */
+.snow-letter{display:inline;text-shadow:0 -0.018em 0 rgba(255,255,255,.96),0 -0.032em .012em rgba(235,245,249,.34);}
 </style></head><body><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM</a><a href="index.html#collection">SHOP</a></nav><main class="panel"><div class="muted">VASTRAMM BY MY3</div><h1>TRACK YOUR ORDER</h1><div class="field"><input id="code" placeholder="Enter order number e.g. VST-12345678"><button class="btn" onclick="track()">TRACK</button></div><div id="result"></div></main></div><script>
 const db=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));const params=new URLSearchParams(location.search);if(params.get("order"))document.getElementById("code").value=params.get("order");
 async function track(){
