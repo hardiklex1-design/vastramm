@@ -68,7 +68,8 @@ input,textarea,select,.qty{background:#0a1a13!important;color:var(--holiday-crea
 
 
 /* A fine frost ridge follows each glyph's actual top contour. */
-.snow-letter{position:relative;display:inline-block;text-shadow:0 -0.028em 0 rgba(255,255,255,.92),0 -0.045em .018em rgba(235,245,249,.28);}
+/* Inline glyphs preserve the font's natural kerning so the frost edge stays connected across each word. */
+.snow-letter{display:inline;text-shadow:0 -0.018em 0 rgba(255,255,255,.96),0 -0.032em .012em rgba(235,245,249,.34);}
 </style>
 </head>
 <body>
