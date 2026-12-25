@@ -39,11 +39,12 @@ a:not(.logo):hover,button:hover,.btn:hover{transform:translateY(-2px)}
 body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22s ease,transform .22s ease}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.v-motion-reveal{opacity:1;transform:none}body.v-motion-leaving{opacity:1;transform:none}}
 
-/* Subtle accumulating snow caps on storefront main headings only. Admin is intentionally untouched. */
-@keyframes snowGatherHeading{0%{opacity:0;transform:scaleX(.02) translateY(5px)}65%{opacity:1;transform:scaleX(1.04) translateY(-1px)}100%{opacity:1;transform:scaleX(1) translateY(0)}}
-h1:not(.no-snow),h2:not(.no-snow){position:relative;isolation:isolate}
-h1:not(.no-snow)::before,h2:not(.no-snow)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:-.015em;right:-.015em;top:-.105em;height:.14em;border-radius:55% 48% 38% 42% / 85% 90% 35% 40%;background:radial-gradient(ellipse at 12% 80%,#fff 0 18%,transparent 20%),radial-gradient(ellipse at 35% 40%,#fff 0 24%,transparent 27%),radial-gradient(ellipse at 62% 55%,#f7fbff 0 22%,transparent 25%),radial-gradient(ellipse at 88% 75%,#fff 0 17%,transparent 20%),linear-gradient(180deg,#fff 0%,#edf4f7 72%,rgba(226,237,241,.82) 100%);filter:drop-shadow(0 2px 1px rgba(70,83,91,.2));transform-origin:left center;opacity:0;animation:snowGatherHeading 1.35s cubic-bezier(.2,.75,.25,1) .45s forwards}
-@media(prefers-reduced-motion:reduce){h1:not(.no-snow)::before,h2:not(.no-snow)::before{animation:none;opacity:1;transform:none}}
+
+/* Fine snow resting on the upper edge of each individual heading character. */
+.snow-letter{position:relative;display:inline-block;isolation:isolate}
+.snow-letter::before{content:"";position:absolute;left:8%;right:9%;top:-.025em;height:.045em;min-height:1px;border-radius:70% 55% 45% 35%;background:linear-gradient(180deg,#fff 0%,#f4f8fa 75%,rgba(226,236,240,.8) 100%);box-shadow:0 1px 1px rgba(70,83,91,.16);pointer-events:none;z-index:2}
+.snow-letter:nth-child(3n)::before{left:14%;right:4%;height:.052em}
+.snow-letter:nth-child(4n)::before{left:3%;right:15%;height:.04em}
 </style></head><body><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM</a><a href="index.html#collection">SHOP</a></nav><main class="panel"><div class="muted">VASTRAMM BY MY3</div><h1>TRACK YOUR ORDER</h1><div class="field"><input id="code" placeholder="Enter order number e.g. VST-12345678"><button class="btn" onclick="track()">TRACK</button></div><div id="result"></div></main></div><script>
 const db=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));const params=new URLSearchParams(location.search);if(params.get("order"))document.getElementById("code").value=params.get("order");
 async function track(){
@@ -84,4 +85,27 @@ async function track(){
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
 })();
-</script></body></html>
+</script>
+<script>
+/* Apply tiny snow caps per glyph on main headings only; dynamically updated headings are supported. */
+(function(){
+ function snowHeading(el){
+  if(!el||el.dataset.snowGlyphs==="1")return;
+  el.dataset.snowGlyphs="1";
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+   const frag=document.createDocumentFragment();
+   Array.from(node.nodeValue).forEach(ch=>{
+    if(/\\s/.test(ch)){frag.appendChild(document.createTextNode(ch));return;}
+    const span=document.createElement("span");span.className="snow-letter";span.textContent=ch;frag.appendChild(span);
+   });
+   node.parentNode.replaceChild(frag,node);
+  });
+ }
+ function apply(root){if(root.matches&&root.matches("h1,h2"))snowHeading(root);root.querySelectorAll&&root.querySelectorAll("h1,h2").forEach(snowHeading)}
+ function init(){apply(document);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)apply(n)}))).observe(document.body,{childList:true,subtree:true})}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+</body></html>
