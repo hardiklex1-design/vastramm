@@ -41,7 +41,8 @@ body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22
 
 
 /* A fine frost ridge follows each glyph's actual top contour. */
-.snow-letter{position:relative;display:inline-block;text-shadow:0 -0.028em 0 rgba(255,255,255,.92),0 -0.045em .018em rgba(235,245,249,.28);}
+/* Inline glyphs preserve the font's natural kerning so the frost edge stays connected across each word. */
+.snow-letter{display:inline;text-shadow:0 -0.018em 0 rgba(255,255,255,.96),0 -0.032em .012em rgba(235,245,249,.34);}
 </style></head><body><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM BY MY3</a><a href="cart.html">CART</a></nav><main id="app"></main></div><script>
 async function processBuy(){const p=new URLSearchParams(location.search),id=p.get("buy"),qty=Math.max(1,Number(p.get("qty")||1));if(!id)return;try{const r=await db.from("products").select("*").eq("id",id).single();if(r.error)return;let m={};try{m=(await db.from("site_settings").select("setting_value").eq("setting_key","product_meta_"+id).maybeSingle()).data?.setting_value||{}}catch(e){}const item={id:r.data.id,name:r.data.name,sku:r.data.sku||"",price:Number(r.data.price||0),qty,image:Array.isArray(m.images)?m.images[0]||"":""};localStorage.setItem("vastramm_cart",JSON.stringify([item]));history.replaceState({}, "", "checkout.html")}catch(e){}}
 const db=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");
