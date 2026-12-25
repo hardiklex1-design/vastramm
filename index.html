@@ -67,12 +67,9 @@ input,textarea,select,.qty{background:#0a1a13!important;color:var(--holiday-crea
 .featured-product-link:focus-visible{outline:2px solid var(--holiday-gold);outline-offset:-5px}
 
 
-/* Fine snow resting on the upper edge of each individual heading character. */
-/* Small, irregular snow mounds resting on individual letter tops — never a continuous rule. */
-.snow-letter{position:relative;display:inline-block;isolation:isolate}
-.snow-letter::before{content:"";position:absolute;left:7%;right:13%;top:-.065em;height:.12em;min-height:2px;border-radius:48% 28% 55% 36% / 65% 48% 60% 45%;background:radial-gradient(ellipse at 18% 72%,#fff 0 25%,transparent 28%),radial-gradient(ellipse at 48% 42%,#fff 0 34%,transparent 37%),radial-gradient(ellipse at 78% 68%,#f7fafb 0 24%,transparent 28%);filter:drop-shadow(0 1px 1px rgba(70,83,91,.14));pointer-events:none;z-index:2;transform:rotate(-1.5deg)}
-.snow-letter:nth-child(3n)::before{left:13%;right:5%;top:-.07em;transform:rotate(1.8deg)}
-.snow-letter:nth-child(4n)::before{left:2%;right:18%;height:.105em;transform:rotate(-2.2deg)}
+/* A fine frost ridge follows each glyph's actual top contour. */
+/* Inline glyphs preserve the font's natural kerning so the frost edge stays connected across each word. */
+.snow-letter{display:inline;text-shadow:0 -0.018em 0 rgba(255,255,255,.96),0 -0.032em .012em rgba(235,245,249,.34);}
 </style>
 </head>
 <body>
