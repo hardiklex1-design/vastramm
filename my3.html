@@ -38,11 +38,12 @@ a:not(.logo):hover,button:hover,.btn:hover{transform:translateY(-2px)}
 body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22s ease,transform .22s ease}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.v-motion-reveal{opacity:1;transform:none}body.v-motion-leaving{opacity:1;transform:none}}
 
-/* Subtle accumulating snow caps on storefront main headings only. Admin is intentionally untouched. */
-@keyframes snowGatherHeading{0%{opacity:0;transform:scaleX(.02) translateY(5px)}65%{opacity:1;transform:scaleX(1.04) translateY(-1px)}100%{opacity:1;transform:scaleX(1) translateY(0)}}
-h1:not(.no-snow),h2:not(.no-snow){position:relative;isolation:isolate}
-h1:not(.no-snow)::before,h2:not(.no-snow)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:-.015em;right:-.015em;top:-.105em;height:.14em;border-radius:55% 48% 38% 42% / 85% 90% 35% 40%;background:radial-gradient(ellipse at 12% 80%,#fff 0 18%,transparent 20%),radial-gradient(ellipse at 35% 40%,#fff 0 24%,transparent 27%),radial-gradient(ellipse at 62% 55%,#f7fbff 0 22%,transparent 25%),radial-gradient(ellipse at 88% 75%,#fff 0 17%,transparent 20%),linear-gradient(180deg,#fff 0%,#edf4f7 72%,rgba(226,237,241,.82) 100%);filter:drop-shadow(0 2px 1px rgba(70,83,91,.2));transform-origin:left center;opacity:0;animation:snowGatherHeading 1.35s cubic-bezier(.2,.75,.25,1) .45s forwards}
-@media(prefers-reduced-motion:reduce){h1:not(.no-snow)::before,h2:not(.no-snow)::before{animation:none;opacity:1;transform:none}}
+
+/* Fine snow resting on the upper edge of each individual heading character. */
+.snow-letter{position:relative;display:inline-block;isolation:isolate}
+.snow-letter::before{content:"";position:absolute;left:8%;right:9%;top:-.025em;height:.045em;min-height:1px;border-radius:70% 55% 45% 35%;background:linear-gradient(180deg,#fff 0%,#f4f8fa 75%,rgba(226,236,240,.8) 100%);box-shadow:0 1px 1px rgba(70,83,91,.16);pointer-events:none;z-index:2}
+.snow-letter:nth-child(3n)::before{left:14%;right:4%;height:.052em}
+.snow-letter:nth-child(4n)::before{left:3%;right:15%;height:.04em}
 </style></head><body><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM</a><a href="index.html">BACK TO STORE ↗</a></nav><header class="hero"><div><div class="ey">VASTRAMM BY MY3 / THE MARK</div><div class="mark">MY3</div><h1>THE NAME<br>BEHIND THE LABEL.</h1><p>MY3 is more than a signature mark behind VASTRAMM. It was inspired by someone who once meant a great deal to me — someone who became an unexpected part of the story behind what I was creating.</p></div></header><section class="story"><div><div class="ey">01 / WHY MY3</div><h2>A SMALL MARK WITH A BIGGER IDEA.</h2></div><div><p>MY3 began with something deeply personal. It was inspired by someone from my past who was very valuable to me, and that inspiration became part of the identity I was building.</p><p>What began as an inspiration became much more than a name. MY3 became my first step into creating something of my own — a part of my journey, my identity, and the foundation that eventually led to VASTRAMM.</p></div></section><section class="story"><div><div class="ey">02 / THE SYMBOL</div><h2>THREE CHARACTERS.<br>ONE IDENTITY.</h2></div><div><p>The “MY” carries the personal feeling behind the name, while the “3” completes the mark. Its meaning is personal to me, but its journey became bigger than the inspiration that started it.</p><p>MY3 taught me that an idea can begin with one person, but grow into something that becomes part of your own story. It was where I learned to create, keep going, and believe in something before anyone else could see it.</p></div></section><section class="principles"><div class="ey">03 / WHAT MY3 STANDS FOR</div><h2>INSPIRED.<br>PERSONAL.<br>FOUNDATIONAL.</h2><div class="principles-grid"><div class="principle"><b>01 / PERSONAL</b><p>MY3 is the signature attached to the creative identity behind the label.</p></div><div class="principle"><b>02 / MINIMAL</b><p>A compact mark designed to work from a tiny garment label to a full digital experience.</p></div><div class="principle"><b>03 / ICONIC</b><p>The ambition is simple: make the mark recognizable without needing an explanation.</p></div></div><a class="back" href="index.html#collection">Explore VASTRAMM →</a></section></div><script>
 const my3DB=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");
 const escMy3=s=>String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -70,4 +71,27 @@ const escMy3=s=>String(s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup,{once:true});else setup();
 })();
-</script></body></html>
+</script>
+<script>
+/* Apply tiny snow caps per glyph on main headings only; dynamically updated headings are supported. */
+(function(){
+ function snowHeading(el){
+  if(!el||el.dataset.snowGlyphs==="1")return;
+  el.dataset.snowGlyphs="1";
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+   const frag=document.createDocumentFragment();
+   Array.from(node.nodeValue).forEach(ch=>{
+    if(/\\s/.test(ch)){frag.appendChild(document.createTextNode(ch));return;}
+    const span=document.createElement("span");span.className="snow-letter";span.textContent=ch;frag.appendChild(span);
+   });
+   node.parentNode.replaceChild(frag,node);
+  });
+ }
+ function apply(root){if(root.matches&&root.matches("h1,h2"))snowHeading(root);root.querySelectorAll&&root.querySelectorAll("h1,h2").forEach(snowHeading)}
+ function init(){apply(document);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)apply(n)}))).observe(document.body,{childList:true,subtree:true})}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+</body></html>
