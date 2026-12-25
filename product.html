@@ -89,6 +89,11 @@ body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22
  .nav a:first-child{font-size:13px}
  .nav a:last-child{font-size:10px}
 }
+/* Subtle accumulated snow caps on main storefront headings only. */
+h1,h2{position:relative;isolation:isolate}
+h1::after,h2::after{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-.13em;height:.25em;opacity:.9;background:radial-gradient(ellipse at 8% 100%,#fff 0 28%,transparent 31%),radial-gradient(ellipse at 24% 100%,#f8fbff 0 34%,transparent 37%),radial-gradient(ellipse at 43% 100%,#fff 0 27%,transparent 30%),radial-gradient(ellipse at 63% 100%,#f7fbff 0 32%,transparent 35%),radial-gradient(ellipse at 83% 100%,#fff 0 29%,transparent 32%),linear-gradient(180deg,rgba(255,255,255,.98),rgba(232,242,244,.94));clip-path:polygon(0 58%,8% 36%,17% 51%,27% 12%,39% 43%,51% 26%,63% 49%,75% 18%,88% 45%,100% 28%,100% 100%,0 100%);filter:drop-shadow(0 2px 2px rgba(220,238,242,.25))}
+@media(prefers-reduced-motion:no-preference){h1::after,h2::after{animation:vastrammSnowSettle 5s ease-in-out infinite alternate}}
+@keyframes vastrammSnowSettle{from{transform:translateY(0)}to{transform:translateY(1px)}}
 </style></head><body><div class="watermark">VASTRAMM</div><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM</a><a href="index.html#collection">BACK TO COLLECTION ↗</a></nav><main id="app"><div class="layout"><div class="placeholder">LOADING</div><div><div class="ey">VASTRAMM BY MY3</div><h1>LOADING</h1></div></div></main></div><script>
 var db=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");
 var CATALOG={
