@@ -41,10 +41,11 @@ body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22
 
 
 /* Fine snow resting on the upper edge of each individual heading character. */
+/* Small, irregular snow mounds resting on individual letter tops — never a continuous rule. */
 .snow-letter{position:relative;display:inline-block;isolation:isolate}
-.snow-letter::before{content:"";position:absolute;left:8%;right:9%;top:-.025em;height:.045em;min-height:1px;border-radius:70% 55% 45% 35%;background:linear-gradient(180deg,#fff 0%,#f4f8fa 75%,rgba(226,236,240,.8) 100%);box-shadow:0 1px 1px rgba(70,83,91,.16);pointer-events:none;z-index:2}
-.snow-letter:nth-child(3n)::before{left:14%;right:4%;height:.052em}
-.snow-letter:nth-child(4n)::before{left:3%;right:15%;height:.04em}
+.snow-letter::before{content:"";position:absolute;left:7%;right:13%;top:-.065em;height:.12em;min-height:2px;border-radius:48% 28% 55% 36% / 65% 48% 60% 45%;background:radial-gradient(ellipse at 18% 72%,#fff 0 25%,transparent 28%),radial-gradient(ellipse at 48% 42%,#fff 0 34%,transparent 37%),radial-gradient(ellipse at 78% 68%,#f7fafb 0 24%,transparent 28%);filter:drop-shadow(0 1px 1px rgba(70,83,91,.14));pointer-events:none;z-index:2;transform:rotate(-1.5deg)}
+.snow-letter:nth-child(3n)::before{left:13%;right:5%;top:-.07em;transform:rotate(1.8deg)}
+.snow-letter:nth-child(4n)::before{left:2%;right:18%;height:.105em;transform:rotate(-2.2deg)}
 </style></head><body><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM BY MY3</a><a href="cart.html">CART</a></nav><main id="app"></main></div><script>
 async function processBuy(){const p=new URLSearchParams(location.search),id=p.get("buy"),qty=Math.max(1,Number(p.get("qty")||1));if(!id)return;try{const r=await db.from("products").select("*").eq("id",id).single();if(r.error)return;let m={};try{m=(await db.from("site_settings").select("setting_value").eq("setting_key","product_meta_"+id).maybeSingle()).data?.setting_value||{}}catch(e){}const item={id:r.data.id,name:r.data.name,sku:r.data.sku||"",price:Number(r.data.price||0),qty,image:Array.isArray(m.images)?m.images[0]||"":""};localStorage.setItem("vastramm_cart",JSON.stringify([item]));history.replaceState({}, "", "checkout.html")}catch(e){}}
 const db=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");
