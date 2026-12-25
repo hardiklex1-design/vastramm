@@ -65,6 +65,11 @@ input,textarea,select,.qty{background:#0a1a13!important;color:var(--holiday-crea
 .featured-product-link .hero-product{mix-blend-mode:normal!important;filter:drop-shadow(0 25px 18px rgba(0,0,0,.13))}
 .featured-product-link .product-index{position:absolute;left:18px;top:18px;bottom:auto;right:auto;z-index:3}
 .featured-product-link:focus-visible{outline:2px solid var(--holiday-gold);outline-offset:-5px}
+/* Subtle accumulated snow caps on main storefront headings only. */
+h1,h2{position:relative;isolation:isolate}
+h1::after,h2::after{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-.13em;height:.25em;opacity:.9;background:radial-gradient(ellipse at 8% 100%,#fff 0 28%,transparent 31%),radial-gradient(ellipse at 24% 100%,#f8fbff 0 34%,transparent 37%),radial-gradient(ellipse at 43% 100%,#fff 0 27%,transparent 30%),radial-gradient(ellipse at 63% 100%,#f7fbff 0 32%,transparent 35%),radial-gradient(ellipse at 83% 100%,#fff 0 29%,transparent 32%),linear-gradient(180deg,rgba(255,255,255,.98),rgba(232,242,244,.94));clip-path:polygon(0 58%,8% 36%,17% 51%,27% 12%,39% 43%,51% 26%,63% 49%,75% 18%,88% 45%,100% 28%,100% 100%,0 100%);filter:drop-shadow(0 2px 2px rgba(220,238,242,.25))}
+@media(prefers-reduced-motion:no-preference){h1::after,h2::after{animation:vastrammSnowSettle 5s ease-in-out infinite alternate}}
+@keyframes vastrammSnowSettle{from{transform:translateY(0)}to{transform:translateY(1px)}}
 </style>
 </head>
 <body>
