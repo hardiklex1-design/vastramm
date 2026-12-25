@@ -92,7 +92,8 @@ body.v-motion-leaving{opacity:0;transform:translateY(5px);transition:opacity .22
 
 
 /* A fine frost ridge follows each glyph's actual top contour. */
-.snow-letter{position:relative;display:inline-block;text-shadow:0 -0.028em 0 rgba(255,255,255,.92),0 -0.045em .018em rgba(235,245,249,.28);}
+/* Inline glyphs preserve the font's natural kerning so the frost edge stays connected across each word. */
+.snow-letter{display:inline;text-shadow:0 -0.018em 0 rgba(255,255,255,.96),0 -0.032em .012em rgba(235,245,249,.34);}
 </style></head><body><div class="watermark">VASTRAMM</div><div class="wrap"><nav class="nav"><a href="index.html">VASTRAMM</a><a href="index.html#collection">BACK TO COLLECTION ↗</a></nav><main id="app"><div class="layout"><div class="placeholder">LOADING</div><div><div class="ey">VASTRAMM BY MY3</div><h1>LOADING</h1></div></div></main></div><script>
 var db=window.supabase.createClient("https://xzipzscjjvkjuzkmtxsj.supabase.co","sb_publishable_GlX_WAPD7MApMRMGGVvMxA_2NtPC_y9");
 var CATALOG={
